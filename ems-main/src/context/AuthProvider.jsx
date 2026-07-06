@@ -9,10 +9,16 @@ const AuthProvider = ({ children }) => {
     const [userData, setUserData] = useState(null)
 
     useEffect(() => {
-        setLocalStorage()
-        const {employees} = getLocalStorage()
-        setUserData(employees)
-    }, [])
+
+    // Sirf pehli baar default data daalo
+    if (!localStorage.getItem("employees")) {
+        setLocalStorage();
+    }
+
+    const { employees } = getLocalStorage();
+    setUserData(employees);
+
+}, []);
     
     
 

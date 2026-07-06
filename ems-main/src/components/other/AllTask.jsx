@@ -1,10 +1,8 @@
-import React, { useContext } from 'react'
-import { AuthContext } from '../../context/AuthProvider'
+import React from 'react'
 
 const AllTask = () => {
 
-   const [userData,setUserData] =  useContext(AuthContext)
-
+   const userData = JSON.parse(localStorage.getItem("employees")) || [];
    
   return (
     <div className='bg-[#1c1c1c] p-5 rounded mt-5'>
